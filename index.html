@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chordae – Interior Design Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-container">
+    <div class="logo">
+      <span class="logo-mark">CH</span>
+      <span class="logo-text">Chordae</span>
+    </div>
+    <nav class="nav">
+      <a href="#home">Home</a>
+      <a href="#visualizer">Visualizer</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow">Interior Design Studio</p>
+      <h1>Spaces that feel calm, warm, and intentional.</h1>
+      <p class="hero-subtitle">
+        Chordae creates warm, minimal interiors with soft neutrals and subtle gold accents.
+      </p>
+      <div class="hero-actions">
+        <a href="#visualizer" class="btn primary">Try Wall Color Visualizer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="visualizer" class="section visualizer-section">
+  <div class="container">
+    <h2>Wall Color Visualizer</h2>
+    <p class="section-text">
+      Upload a room photo, pick any color, and we recolor the major wall area while trying to keep furniture and objects untouched.
+      Refine the selection with Magic select to add painted regions, Paint brush to draw, and Eraser to remove paint.
+    </p>
+
+    <label class="file-label">
+      <span>Upload a wall photo (JPG or PNG)</span>
+      <input type="file" id="imageInput" accept="image/*" />
+    </label>
+
+    <div class="visualizer-controls">
+      <div class="color-row">
+        <span class="palette-label">Wall color</span>
+        <div class="color-controls">
+          <input type="color" id="colorPicker" value="#ffffff" />
+          <div class="preset-buttons">
+            <button class="color-btn" data-color="#ffffff" title="White"></button>
+            <button class="color-btn" data-color="#d24a4a" title="Red"></button>
+            <button class="color-btn" data-color="#f3c94a" title="Yellow"></button>
+            <button class="color-btn" data-color="#4f7fdc" title="Blue"></button>
+            <button class="color-btn" data-color="#90949b" title="Gray"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tools-row">
+        <span class="palette-label">Tools</span>
+        <div class="tool-buttons">
+          <button id="toolWand" class="tool-btn active">Magic select</button>
+          <button id="toolPaint" class="tool-btn">Paint</button>
+          <button id="toolEraser" class="tool-btn">Eraser</button>
+        </div>
+        <div class="tool-sliders">
+          <div class="slider-group">
+            <label for="wandRange">Wand sensitivity</label>
+            <input type="range" id="wandRange" min="10" max="80" value="45" />
+          </div>
+          <div class="slider-group">
+            <label for="paintRange">Paint size</label>
+            <input type="range" id="paintRange" min="3" max="40" value="10" />
+          </div>
+          <div class="slider-group">
+            <label for="eraserRange">Eraser size</label>
+            <input type="range" id="eraserRange" min="3" max="40" value="10" />
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <button id="undoBtn" class="btn tiny">Undo</button>
+        <button id="redoBtn" class="btn tiny">Redo</button>
+        <button id="saveImage" class="btn tiny">Save Snapshot</button>
+        <button id="resetImage" class="btn tiny">Reset</button>
+      </div>
+    </div>
+
+    <p class="helper-text">
+      1) Upload → 2) Adjust color → 3) Use Magic select to add big regions, Paint to draw in, Eraser to clean edges.
+      Saved snapshots stay on this page—click a thumbnail to preview it larger below.
+    </p>
+
+    <div class="visualizer-canvas-wrapper">
+      <canvas id="previewCanvas"></canvas>
+      <div id="placeholder" class="canvas-placeholder">
+        Upload an image to start. The main wall area will be tinted; use the tools to refine.
+      </div>
+    </div>
+
+    <div id="savedGallery" class="saved-gallery">
+      <p class="gallery-placeholder">Saved snapshots will appear here.</p>
+    </div>
+
+    <div id="snapshotPreviewWrapper" class="snapshot-preview-wrapper" style="display:none;">
+      <p class="snapshot-preview-label">Snapshot preview</p>
+      <img id="snapshotPreview" class="snapshot-preview" />
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section">
+  <div class="container">
+    <h2>About Chordae</h2>
+    <p class="section-text">
+      Chordae is an emerging interior design studio focused on warm, minimal spaces that feel quietly luxurious.
+    </p>
+  </div>
+</section>
+
+<section id="services" class="section alt">
+  <div class="container">
+    <h2>Services</h2>
+    <div class="cards">
+      <article class="card">
+        <h3>Full Interior Design</h3>
+        <p>End-to-end design from concept through styling for homes and boutique spaces.</p>
+      </article>
+      <article class="card">
+        <h3>Room Refresh</h3>
+        <p>Focused updates to a single room, including color, layout, and styling.</p>
+      </article>
+      <article class="card">
+        <h3>E-Design</h3>
+        <p>Remote design plans including mood boards, layout, and shoppable links.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="container">
+    <h2>Contact</h2>
+    <p class="section-text">
+      Ready to explore a project with Chordae? Share a few details about your space and timeline.
+    </p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p>© <span id="year"></span> Chordae. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
